@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MONDO · Rapprocher les personnes</title>
+<meta name="theme-color" content="#0a0c1e">
+<meta name="description" content="MONDO, la plateforme qui rapproche les personnes en Afrique et dans le monde. Créée à Lomé, Togo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c5cff'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='45' font-size='38' font-weight='700' text-anchor='middle' fill='white' font-family='Arial'%3EM%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0a0c1e;--violet:#7c5cff;--cyan:#22d3ee;--sun:#ffc83d;--mint:#34d399;--red:#ff6b6b;--tx:#eef0ff;--mute:#9aa0c8;--glass:rgba(255,255,255,.07);--edge:rgba(255,255,255,.14)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--tx);font-family:"Space Grotesk","Segoe UI",Roboto,sans-serif;line-height:1.45;padding-bottom:96px;min-height:100vh;
+background:radial-gradient(900px 500px at 85% -5%,rgba(124,92,255,.35),transparent 60%),radial-gradient(700px 500px at -10% 40%,rgba(34,211,238,.18),transparent 60%),radial-gradient(600px 400px at 90% 95%,rgba(255,200,61,.12),transparent 60%),var(--night);background-attachment:fixed}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1,h2,h3{margin:0}
+.glass{background:var(--glass);border:1px solid var(--edge);border-radius:22px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.logo{font-weight:700;letter-spacing:.14em;font-size:15px;display:flex;align-items:center;gap:8px}
+.logo i{width:10px;height:10px;border-radius:50%;background:conic-gradient(var(--mint),var(--sun),var(--red),var(--mint));box-shadow:0 0 14px var(--sun)}
+.hero{position:relative;text-align:center;padding:6px 0 0}
+.hero canvas{width:100%;height:270px;display:block}
+.hero h1{font-size:34px;line-height:1.1;margin:-8px 0 8px;background:linear-gradient(90deg,#fff,#b9a8ff 55%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mute);margin:0 14px 18px}
+.box{padding:18px;margin-bottom:14px}
+label{display:block;font-weight:600;font-size:13px;margin:12px 0 5px;color:var(--mute)}
+input,textarea{width:100%;padding:13px 14px;border:1px solid var(--edge);border-radius:14px;font:inherit;background:rgba(10,12,30,.55);color:var(--tx)}
+input::placeholder,textarea::placeholder{color:#6e7499}
+input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+textarea{min-height:90px;resize:vertical}
+button{font:inherit;cursor:pointer;color:var(--tx)}
+.btn{width:100%;margin-top:16px;padding:14px;border:0;border-radius:14px;font-weight:700;font-size:16px;background:linear-gradient(90deg,var(--violet),var(--cyan));box-shadow:0 8px 28px rgba(124,92,255,.45)}
+.link{background:none;border:0;color:var(--cyan);font-weight:600;padding:14px 0;width:100%}
+#msg{margin-top:10px;font-size:14px;min-height:20px}.ok{color:var(--mint)}.err{color:var(--red)}
+.top{display:flex;justify-content:space-between;align-items:center;margin:4px 2px 14px}
+.me{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
+.av{--s:48px;width:var(--s);height:var(--s);border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:calc(var(--s)*.38);color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.4);border:2px solid rgba(255,255,255,.35);flex:none}
+.stories{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 14px;scrollbar-width:none}
+.story{flex:none;width:112px;height:140px;border-radius:20px;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;border:1px solid var(--edge)}
+.story b{font-size:15px;line-height:1.15}.story small{color:rgba(255,255,255,.75);font-size:11px}
+.story em{position:absolute;top:10px;left:10px;font-style:normal;font-size:26px}
+.story::after{content:"Bientôt";position:absolute;top:12px;right:10px;font-size:10px;background:rgba(0,0,0,.35);padding:2px 7px;border-radius:99px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 6px;scrollbar-width:none}
+.f{flex:none;padding:8px 14px;border-radius:99px;border:1px solid var(--edge);background:var(--glass);font-size:14px;font-weight:600;color:var(--mute)}
+.f.on{background:linear-gradient(90deg,var(--violet),var(--cyan));color:#fff;border-color:transparent}
+.card{overflow:hidden;margin-bottom:14px}
+.cover{height:84px}
+.body{padding:0 16px 16px;margin-top:-30px}
+.row{display:flex;align-items:flex-end;justify-content:space-between}
+.body h3{font-size:19px;margin-top:8px}
+.sub{color:var(--mute);font-size:14px;margin:2px 0 8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{padding:3px 10px;border-radius:99px;font-size:13px;background:rgba(124,92,255,.22);border:1px solid rgba(124,92,255,.45)}
+.tag.m{background:rgba(255,200,61,.18);border-color:rgba(255,200,61,.55);color:var(--sun)}
+.match{font-size:12px;font-weight:700;color:var(--sun);background:rgba(255,200,61,.14);padding:4px 10px;border-radius:99px}
+.empty{text-align:center;color:var(--mute);padding:34px 12px}
+nav{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:4px;padding:6px;width:min(92vw,420px);border-radius:22px;background:rgba(18,20,48,.8);border:1px solid var(--edge);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+nav button{flex:1;padding:10px 4px;border:0;border-radius:16px;background:none;font-size:12px;font-weight:600;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button span{font-size:20px}nav button.on{background:rgba(124,92,255,.3);color:#fff}
+[hidden]{display:none!important}
+.sig{display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;padding:7px 14px;border-radius:99px;font-size:13px;color:var(--mute);border:1px solid var(--edge);background:var(--glass)}
+.sig b{color:var(--sun)}
+.sig::before{content:"";width:22px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--mint) 33%,var(--sun) 33% 66%,var(--red) 66%)}
+.foot{text-align:center;color:var(--mute);font-size:13px;padding:18px 0 6px}.foot b{color:var(--sun)}
+.story.live{cursor:pointer}.story.live::after{content:"Jouer";background:var(--mint);color:#0a0c1e;font-weight:700}
+.gcard{display:flex;gap:14px;align-items:center;padding:16px;margin-bottom:12px;cursor:pointer;text-align:left;width:100%}
+.gcard em{font-style:normal;font-size:34px}.gcard b{display:block;font-size:18px}.gcard small{color:var(--mute)}
+.opt{display:block;width:100%;text-align:left;padding:14px;margin-top:10px;border-radius:14px;border:1px solid var(--edge);background:var(--glass);font-size:16px}
+.opt.good{background:rgba(52,211,153,.3);border-color:var(--mint)}.opt.bad{background:rgba(255,107,107,.3);border-color:var(--red)}
+.bar{height:6px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden;margin:6px 0 14px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--violet),var(--cyan))}
+.board{display:grid;grid-template-columns:repeat(8,1fr);border-radius:14px;overflow:hidden;border:1px solid var(--edge);aspect-ratio:1;width:100%}
+.sq{display:grid;place-items:center}.sq.d{background:#2a2f63}.sq.l{background:#1a1d44}
+.sq.t::after{content:"";width:34%;height:34%;border-radius:50%;background:rgba(34,211,238,.75)}
+.sq.s{box-shadow:inset 0 0 0 3px var(--sun)}
+.pc{width:78%;height:78%;border-radius:50%;display:grid;place-items:center;font-size:clamp(12px,4vw,22px);color:#0a0c1e;box-shadow:0 3px 8px rgba(0,0,0,.5)}
+.p1{background:radial-gradient(circle at 30% 30%,#fff,#7fe6ff)}.p2{background:radial-gradient(circle at 30% 30%,#fff3c4,#ffb300)}
+.btn.s{background:var(--glass);border:1px solid var(--edge);box-shadow:none;margin-top:10px}
+.burger{background:var(--glass);border:1px solid var(--edge);border-radius:12px;width:40px;height:40px;font-size:20px}
+.photo{display:inline-block;padding:9px 14px;border-radius:12px;border:1px solid var(--edge);background:var(--glass);cursor:pointer;margin:10px 10px 0 0;font-size:14px}
+.post{padding:14px;margin-bottom:14px}.ph{display:flex;gap:10px;align-items:center}.ph>div:nth-child(2){flex:1}.ph .sub{margin:0}
+.x{background:none;border:0;color:var(--mute);font-size:18px}
+.post p{margin:10px 0 0;white-space:pre-wrap}.pimg{width:100%;border-radius:16px;margin-top:10px;display:block;max-height:480px;object-fit:cover}
+.mini{flex:none;text-align:center;width:72px;font-size:12px;color:var(--mute)}.mini .av{margin:0 auto 4px}
+.dr{position:fixed;inset:0;background:rgba(5,6,16,.6);backdrop-filter:blur(4px);z-index:20}
+.dp{width:min(82vw,330px);height:100%;padding:20px 16px;background:rgba(14,16,40,.97);border-right:1px solid var(--edge);overflow:auto}
+.mi{display:flex;align-items:center;gap:12px;width:100%;padding:14px;margin-top:8px;border-radius:14px;border:0;background:var(--glass);font-size:16px;text-align:left}
+.mi span{font-size:20px}.mi.dim{opacity:.5}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#555;margin-left:4px}
+.dot.on{background:var(--mint);box-shadow:0 0 8px var(--mint)}
+.tap{touch-action:manipulation;user-select:none;-webkit-user-select:none;height:130px;font-size:28px}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav id="tabs" hidden>
+  <button id="t-feed"><span>📰</span>Fil</button>
+  <button id="t-disc"><span>🧭</span>Découvrir</button>
+  <button id="t-game"><span>🎮</span>Jeux</button>
+  <button id="t-prof"><span>✨</span>Profil</button>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<script>
+const sb = supabase.createClient("https://nxfzgleoodfnalmyfbav.supabase.co", "sb_publishable_LbMdiQBnT_LcTs8t6CTyVw_A8lqrt24");
+const app = document.getElementById("app"), tabs = document.getElementById("tabs");
+let user = null, scope = "all";
+const AFRIQUE = ["togo","bénin","benin","côte d'ivoire","cote d'ivoire","sénégal","senegal","nigeria","nigéria","cameroun","ghana","mali","burkina faso","niger","guinée","guinee","gabon","congo","rdc","tchad","maroc","algérie","algerie","tunisie","égypte","egypte","kenya","éthiopie","ethiopie","tanzanie","rwanda","madagascar","afrique du sud","mauritanie","angola"];
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const say = (t, ok) => { const m = document.getElementById("msg"); if (m) { m.textContent = t; m.className = ok ? "ok" : "err"; } };
+const norm = s => (s || "").toLowerCase().trim();
+const hue = s => { let h = 0; for (const c of String(s || "?")) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
+const nameOf = p => p.full_name || p.username || "Nouveau membre";
+const av = (p, sz) => { const n = nameOf(p), h = hue(n), ini = n.split(/\s+/).slice(0, 2).map(x => x[0]).join("").toUpperCase();
+  if (p.avatar_url) return `<div class="av" style="--s:${sz}px;background:url(${esc(p.avatar_url)}) center/cover"></div>`;
+  return `<div class="av" style="--s:${sz}px;background:conic-gradient(from 200deg,hsl(${h} 90% 60%),hsl(${(h+70)%360} 90% 55%),hsl(${(h+160)%360} 85% 60%),hsl(${h} 90% 60%))">${esc(ini)}</div>`; };
+const cover = p => { if (p.avatar_url) return `style="background:linear-gradient(180deg,transparent 35%,rgba(10,12,30,.8)),url(${esc(p.avatar_url)}) center/cover"`; const h = hue(nameOf(p)); return `style="background:radial-gradient(circle at 80% 20%,hsl(${(h+80)%360} 90% 60%/.7),transparent 55%),linear-gradient(135deg,hsl(${h} 70% 22%),hsl(${(h+60)%360} 75% 38%))"`; };
+const setTab = id => { startPresence(); ["t-feed", "t-disc", "t-game", "t-prof"].forEach(i => document.getElementById(i).classList.toggle("on", i === id)); };
+
+function globe(cv) {
+  const c = cv.getContext("2d"); let w, h, t = 0; const pts = [], N = 560;
+  for (let i = 0; i < N; i++) { const y = 1 - 2 * (i + .5) / N, r = Math.sqrt(1 - y * y), a = i * 2.399963; pts.push([Math.cos(a) * r, y, Math.sin(a) * r, Math.random() < .045]); }
+  const fit = () => { const d = devicePixelRatio || 1; w = cv.clientWidth; h = cv.clientHeight; cv.width = w * d; cv.height = h * d; c.setTransform(d, 0, 0, d, 0, 0); };
+  fit();
+  (function f() {
+    if (!cv.isConnected) return;
+    t += .004; c.clearRect(0, 0, w, h);
+    const R = Math.min(w, h) * .4, cx = w / 2, cy = h / 2;
+    const g = c.createRadialGradient(cx, cy, R * .3, cx, cy, R * 1.35);
+    g.addColorStop(0, "rgba(124,92,255,.38)"); g.addColorStop(1, "rgba(124,92,255,0)");
+    c.fillStyle = g; c.fillRect(0, 0, w, h);
+    for (const p of pts) {
+      const x = p[0] * Math.cos(t) - p[2] * Math.sin(t), z = p[0] * Math.sin(t) + p[2] * Math.cos(t), s = (z + 1) / 2;
+      if (z < -.15) continue;
+      c.beginPath(); c.arc(cx + x * R, cy + p[1] * R, p[3] ? 2.4 + Math.sin(t * 22 + x * 9) * .8 : 1 + s, 0, 7);
+      c.fillStyle = p[3] ? `rgba(255,200,61,${.5 + s * .5})` : `rgba(120,220,255,${.12 + s * .6})`; c.fill();
+    }
+    requestAnimationFrame(f);
+  })();
+  addEventListener("resize", fit);
+}
+
+/* ---------- Accueil / connexion ---------- */
+function viewAuth(signup) {
+  tabs.hidden = true;
+  app.innerHTML = `
+    <div class="hero"><div class="logo" style="justify-content:center"><i></i>MONDO</div>
+      <canvas id="g"></canvas>
+      <h1>Le monde se rencontre ici</h1>
+      <p>Découvrez des personnes, apprenez, jouez et créez ensemble, du Togo jusqu'au monde entier.</p>
+      <div class="sig">Créé à Lomé, Togo par <b>Angelo AMETO</b></div></div>
+    <div class="glass box">
+      <form id="f">
+        ${signup ? '<label for="n">Nom complet</label><input id="n" autocomplete="name" required>' : ""}
+        <label for="e">Adresse e-mail</label><input id="e" type="email" autocomplete="email" required>
+        <label for="p">Mot de passe (6 caractères minimum)</label>
+        <input id="p" type="password" minlength="6" autocomplete="${signup ? "new-password" : "current-password"}" required>
+        <button class="btn" id="go" type="button">${signup ? "Rejoindre MONDO" : "Me connecter"}</button>
+      </form>
+      <div id="msg" role="status"></div>
+      <button class="link" id="sw">${signup ? "J'ai déjà un compte" : "Pas encore de compte ? Je m'inscris"}</button>
+    </div>`;
+  globe(document.getElementById("g"));
+  document.getElementById("sw").onclick = () => viewAuth(!signup);
+  const go = async () => {
+    const email = document.getElementById("e").value.trim(), password = document.getElementById("p").value;
+    say("Un instant…", true);
+    if (signup) {
+      const full_name = document.getElementById("n").value.trim();
+      const { data, error } = await sb.auth.signUp({ email, password, options: { data: { full_name } } });
+      if (error) return say(error.message);
+      if (!data.session) return say("Compte créé. Connectez-vous maintenant.", true);
+      user = data.user; viewProfile(true);
+    } else {
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) return say(error.message);
+      user = data.user; viewDiscover();
+    }
+  };
+  document.getElementById("go").onclick = go;
+  document.getElementById("f").onsubmit = ev => { ev.preventDefault(); go(); };
+}
+
+/* ---------- Mon profil ---------- */
+async function viewProfile(first) {
+  tabs.hidden = false; setTab("t-prof");
+  app.innerHTML = '<div class="empty">Chargement…</div>';
+  const { data: p, error } = await sb.from("profiles").select("*").eq("id", user.id).maybeSingle();
+  if (error) { app.innerHTML = '<div id="msg" class="err"></div>'; return say(error.message); }
+  const me = p || {};
+  app.innerHTML = `
+    <div class="glass card"><div class="cover" ${cover(me)}></div>
+      <div class="body"><div class="row">${av(me, 84)}</div>
+      <h3>${first ? "Bienvenue ! Présentez-vous" : esc(nameOf(me))}</h3>
+      <div class="sub">C'est ce que les autres membres verront.</div></div></div>
+    <div class="glass box"><form id="f">
+      <label for="ph">Photo de profil</label><input id="ph" type="file" accept="image/*">
+      <label for="fn">Nom complet</label><input id="fn" value="${esc(me.full_name)}">
+      <label for="un">Nom d'utilisateur</label><input id="un" value="${esc(me.username)}" autocapitalize="none">
+      <label for="ci">Ville</label><input id="ci" value="${esc(me.city)}">
+      <label for="co">Pays</label><input id="co" value="${esc(me.country || "Togo")}">
+      <label for="bi">Présentation</label><textarea id="bi">${esc(me.bio)}</textarea>
+      <label for="in">Centres d'intérêt (séparés par des virgules)</label>
+      <input id="in" value="${esc((me.interests || []).join(", "))}" placeholder="musique, photo, football">
+      <button class="btn" id="save" type="button">Enregistrer</button></form>
+      <div id="msg" role="status"></div></div>`;
+  const save = async () => {
+    const v = id => document.getElementById(id).value.trim();
+    let avatar_url = me.avatar_url || null; const file = $("ph").files[0];
+    if (file) { say("Envoi de la photo…", true); const url = await upload(file, "avatar", 640); if (!url) return; avatar_url = url; }
+    const row = { id: user.id, avatar_url, full_name: v("fn") || null, username: v("un").toLowerCase() || null, city: v("ci") || null,
+      country: v("co") || null, bio: v("bi") || null, interests: v("in").split(",").map(s => s.trim()).filter(Boolean) };
+    say("Enregistrement…", true);
+    const { error } = await sb.from("profiles").upsert(row);
+    if (error) return say(error.code === "23505" ? "Ce nom d'utilisateur est déjà pris." : error.message);
+    say("Profil enregistré.", true);
+  };
+  document.getElementById("save").onclick = save;
+  document.getElementById("f").onsubmit = ev => { ev.preventDefault(); save(); };
+}
+
+/* ---------- Découvrir ---------- */
+async function viewDiscover() {
+  tabs.hidden = false; setTab("t-disc");
+  app.innerHTML = '<div class="empty">Chargement…</div>';
+  const [{ data: me }, { data, error }] = await Promise.all([
+    sb.from("profiles").select("*").eq("id", user.id).maybeSingle(),
+    sb.from("profiles").select("*").neq("id", user.id).order("created_at", { ascending: false }).limit(100)]);
+  if (error) { app.innerHTML = `<div class="err">${esc(error.message)}</div>`; return; }
+  const m = me || {}, mine = (m.interests || []).map(norm);
+  const tiles = [["🎮", "Play Together", "Jeux et défis", 262], ["📚", "Apprendre", "Partager un savoir-faire", 180], ["🤝", "Collaborer", "Projets et équipes", 38], ["🎙️", "Discuter", "Messages en direct", 320]]
+    .map(([e, t, s, h]) => `<div class="story${t === "Play Together" ? " live" : ""}" style="background:linear-gradient(160deg,hsl(${h} 80% 45%),hsl(${(h+50)%360} 70% 18%))"><em>${e}</em><b>${t}</b><small>${s}</small></div>`).join("");
+  app.innerHTML = `
+    <div class="top"><div class="logo"><i></i>MONDO</div><div class="me">${av(m, 36)}<button class="burger" onclick="openMenu()" aria-label="Menu">☰</button></div></div>
+    <div class="stories">${tiles}</div>
+    <div class="sub" id="cnt" style="margin:0 2px 10px"></div>
+    ${(data || []).length ? `<div class="sub" style="margin:2px 2px 8px;font-weight:600;color:var(--tx)">Nouveaux membres</div><div class="stories">${data.slice(0, 10).map(p => `<div class="mini">${av(p, 64)}<span>${esc(nameOf(p).split(" ")[0])}</span></div>`).join("")}</div>` : ""}
+    <input id="q" placeholder="Chercher une ville, un pays, une passion…" aria-label="Recherche">
+    <div class="chips" id="fl"></div><div id="list"></div>`;
+  const F = [["all", "🌍 Monde"], ["afr", "🌍 Afrique"], ["pays", "🏳️ Mon pays"], ["ville", "📍 Ma ville"]];
+  const list = document.getElementById("list"), fl = document.getElementById("fl"), q = document.getElementById("q");
+  const draw = () => {
+    fl.innerHTML = F.map(([k, l]) => `<button class="f ${scope === k ? "on" : ""}" data-k="${k}">${l}</button>`).join("");
+    fl.querySelectorAll("button").forEach(b => b.onclick = () => { scope = b.dataset.k; draw(); });
+    const t = norm(q.value);
+    let rows = (data || []).filter(p => {
+      if (scope === "afr" && !AFRIQUE.includes(norm(p.country))) return false;
+      if (scope === "pays" && norm(p.country) !== norm(m.country)) return false;
+      if (scope === "ville" && (!m.city || norm(p.city) !== norm(m.city))) return false;
+      return !t || [p.city, p.country, p.username, p.full_name, p.bio, ...(p.interests || [])].some(x => norm(x).includes(t));
+    }).map(p => ({ p, common: (p.interests || []).filter(i => mine.includes(norm(i))).length }))
+      .sort((a, b) => b.common - a.common);
+    list.innerHTML = rows.length ? rows.map(({ p, common }) => `
+      <div class="glass card"><div class="cover" ${cover(p)}></div>
+        <div class="body"><div class="row">${av(p, 64)}${common ? `<span class="match">✦ ${common} en commun</span>` : ""}</div>
+          <h3>${esc(nameOf(p))} <i class="dot ${on[p.id] ? "on" : ""}" data-uid="${p.id}"></i></h3>
+          <div class="sub">${p.username ? "@" + esc(p.username) + " · " : ""}${esc([p.city, p.country].filter(Boolean).join(", "))}</div>
+          ${p.bio ? `<div>${esc(p.bio)}</div>` : ""}
+          <div class="tags">${(p.interests || []).map(i => `<span class="tag ${mine.includes(norm(i)) ? "m" : ""}">${esc(i)}</span>`).join("")}</div>
+        </div></div>`).join("")
+      : '<div class="empty">Personne ici pour le moment.<br>Essayez un autre filtre ou invitez vos amis à rejoindre MONDO.</div>';
+    list.innerHTML += '<div class="foot">MONDO · Fondé par <b>Angelo AMETO</b> · Lomé, Togo 🇹🇬</div>';
+  };
+  q.oninput = draw; draw();
+  app.querySelectorAll(".story.live").forEach(x => x.onclick = viewGames);
+}
+
+
+/* ---------- Play Together ---------- */
+const $ = id => document.getElementById(id);
+async function viewGames() {
+  tabs.hidden = false; setTab("t-game");
+  app.innerHTML = `${bar("PLAY TOGETHER")}
+    <button class="glass gcard" id="gq"><em>🧠</em><div><b>Quiz Afrique</b><small>Seul · 10 questions de culture</small></div></button>
+    <button class="glass gcard" id="gd"><em>♟️</em><div><b>Jeu de dames</b><small>À deux sur le même téléphone</small></div></button>
+    <h2 style="margin:18px 2px 4px;font-size:18px">Jouer en ligne</h2>
+    <div class="sub" style="margin:0 2px 10px">Défiez un membre connecté en ce moment : 🥊 Boxe ou 🏁 Course.</div>
+    <div id="pl"><div class="empty">Chargement…</div></div>`;
+  $("gq").onclick = quiz; $("gd").onclick = dames;
+  const { data } = await sb.from("profiles").select("*").limit(200);
+  ppl = data || []; meP = ppl.find(p => p.id === user.id) || {}; drawPlayers();
+}
+
+const QZ = [
+  ["Quelle est la capitale du Togo ?", "Lomé", "Kara", "Sokodé", "Atakpamé"],
+  ["Quel est le plus long fleuve d'Afrique ?", "Le Nil", "Le Congo", "Le Niger", "Le Zambèze"],
+  ["Quelle est la capitale du Sénégal ?", "Dakar", "Abidjan", "Bamako", "Conakry"],
+  ["Quel est le pays le plus peuplé d'Afrique ?", "Le Nigeria", "L'Éthiopie", "L'Égypte", "La RDC"],
+  ["Quelle est la capitale du Ghana ?", "Accra", "Kumasi", "Lagos", "Ouagadougou"],
+  ["Quel est le plus haut sommet d'Afrique ?", "Le Kilimandjaro", "Le mont Kenya", "Le mont Cameroun", "Le Toubkal"],
+  ["Dans quelle région d'Afrique se trouve la majeure partie du Sahara ?", "Afrique du Nord", "Afrique australe", "Afrique de l'Est", "Afrique centrale"],
+  ["Quelle monnaie est utilisée au Togo ?", "Le franc CFA", "Le naira", "Le cedi", "Le rand"],
+  ["Qui fut le premier président du Togo indépendant ?", "Sylvanus Olympio", "Gnassingbé Eyadéma", "Nicolas Grunitzky", "Faure Gnassingbé"],
+  ["En quelle année le Togo est-il devenu indépendant ?", "1960", "1957", "1963", "1975"],
+  ["Quel est le plus grand pays d'Afrique par sa superficie ?", "L'Algérie", "Le Soudan", "La RDC", "La Libye"],
+  ["Dans quel pays Nelson Mandela est-il devenu président ?", "L'Afrique du Sud", "Le Zimbabwe", "Le Kenya", "La Namibie"],
+  ["Le cedi est la monnaie de quel pays ?", "Le Ghana", "Le Nigeria", "Le Kenya", "Le Cameroun"]
+];
+function quiz() {
+  const qs = QZ.slice().sort(() => Math.random() - .5).slice(0, 10); let i = 0, sc = 0;
+  const show = () => {
+    if (i >= qs.length) {
+      const m = sc >= 8 ? "Bravo, vous êtes un vrai connaisseur !" : sc >= 5 ? "Bien joué, continuez !" : "Courage, rejouez pour progresser.";
+      app.innerHTML = `<div class="glass box" style="text-align:center"><h2>${sc} / ${qs.length}</h2><p>${m}</p>
+        <button class="btn" id="re">Rejouer</button><button class="btn s" id="bk">Retour aux jeux</button></div>`;
+      $("re").onclick = quiz; $("bk").onclick = viewGames; return;
+    }
+    const [q, ...o] = qs[i], opts = o.map((t, k) => [t, k === 0]).sort(() => Math.random() - .5);
+    app.innerHTML = `<div class="top"><div class="logo"><i></i>QUIZ AFRIQUE</div><div class="me">Score ${sc}</div></div>
+      <div class="bar"><i style="width:${i / qs.length * 100}%"></i></div>
+      <div class="glass box"><div class="sub">Question ${i + 1} sur ${qs.length}</div><h2>${esc(q)}</h2>
+      ${opts.map(([t], k) => `<button class="opt" data-k="${k}">${esc(t)}</button>`).join("")}</div>`;
+    app.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+      const ok = opts[b.dataset.k][1]; if (ok) sc++;
+      app.querySelectorAll(".opt").forEach((x, k) => { x.disabled = true; if (opts[k][1]) x.classList.add("good"); });
+      if (!ok) b.classList.add("bad");
+      setTimeout(() => { i++; show(); }, 1000);
+    });
+  };
+  show();
+}
+
+function dames() {
+  const own = v => v === 1 || v === 3 ? 1 : v === 2 || v === 4 ? 2 : 0, inb = (r, c) => r >= 0 && r < 8 && c >= 0 && c < 8;
+  const dirs = v => v > 2 ? [[-1,-1],[-1,1],[1,-1],[1,1]] : own(v) === 1 ? [[-1,-1],[-1,1]] : [[1,-1],[1,1]];
+  let B = [], turn = 1, sel = null, chain = false, win = 0;
+  for (let r = 0; r < 8; r++) { B.push([]); for (let c = 0; c < 8; c++) B[r].push((r + c) % 2 && r < 3 ? 2 : (r + c) % 2 && r > 4 ? 1 : 0); }
+  const mv = (r, c) => { const v = B[r][c], st = [], jp = [];
+    for (const [d, e] of dirs(v)) { const a = r + d, b = c + e; if (!inb(a, b)) continue;
+      if (!B[a][b]) st.push([a, b]); else if (own(B[a][b]) !== own(v) && inb(a + d, b + e) && !B[a + d][b + e]) jp.push([a + d, b + e, a, b]); }
+    return { st, jp }; };
+  const each = f => { for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) if (own(B[r][c]) === turn) f(r, c); };
+  const mustJump = () => { let y = false; each((r, c) => { if (mv(r, c).jp.length) y = true; }); return y; };
+  const hasMove = () => { let y = false; each((r, c) => { const m = mv(r, c); if (m.st.length || m.jp.length) y = true; }); return y; };
+  const targets = () => { if (!sel) return []; const m = mv(sel[0], sel[1]); return (chain || mustJump()) ? m.jp : m.st; };
+  const draw = () => {
+    const T = targets();
+    app.innerHTML = `<div class="top"><div class="logo"><i></i>DAMES</div><div class="me" id="st"></div></div>
+      <div class="board">${B.map((row, r) => row.map((v, c) => `<div class="sq ${(r + c) % 2 ? "d" : "l"} ${T.some(t => t[0] === r && t[1] === c) ? "t" : ""} ${sel && sel[0] === r && sel[1] === c ? "s" : ""}" data-r="${r}" data-c="${c}">${v ? `<div class="pc p${own(v)}">${v > 2 ? "♛" : ""}</div>` : ""}</div>`).join("")).join("")}</div>
+      <button class="btn s" id="nw">Nouvelle partie</button><button class="btn s" id="bk">Retour aux jeux</button>`;
+    $("st").textContent = win ? `Victoire du joueur ${win} 🎉` : `Joueur ${turn} (${turn === 1 ? "bleu" : "or"}) à vous`;
+    $("nw").onclick = dames; $("bk").onclick = viewGames;
+    app.querySelectorAll(".sq").forEach(q => q.onclick = () => {
+      if (win) return;
+      const r = +q.dataset.r, c = +q.dataset.c, t = targets().find(x => x[0] === r && x[1] === c);
+      if (t) {
+        const [fr, fc] = sel, v = B[fr][fc]; B[fr][fc] = 0; if (t.length > 2) B[t[2]][t[3]] = 0;
+        let nv = v; if (v < 3 && ((own(v) === 1 && r === 0) || (own(v) === 2 && r === 7))) nv = v + 2;
+        B[r][c] = nv;
+        if (t.length > 2 && nv === v && mv(r, c).jp.length) { sel = [r, c]; chain = true; }
+        else { sel = null; chain = false; turn = turn === 1 ? 2 : 1; if (!hasMove()) win = turn === 1 ? 2 : 1; }
+      } else if (!chain && own(B[r][c]) === turn) { if (!mustJump() || mv(r, c).jp.length) sel = [r, c]; }
+      draw();
+    });
+  };
+  draw();
+}
+
+document.getElementById("t-game").onclick = viewGames;
+document.getElementById("t-feed").onclick = viewFeed;
+
+/* ---------- Photos, fil d'actualité, menu ---------- */
+const shrink = (file, max) => new Promise(res => {
+  const img = new Image();
+  img.onload = () => { const k = Math.min(1, max / Math.max(img.width, img.height)), cv = document.createElement("canvas");
+    cv.width = img.width * k; cv.height = img.height * k; cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+    URL.revokeObjectURL(img.src); cv.toBlob(res, "image/jpeg", .82); };
+  img.onerror = () => res(null); img.src = URL.createObjectURL(file);
+});
+async function upload(file, kind, max) {
+  const blob = await shrink(file, max); if (!blob) { say("Image illisible."); return null; }
+  const path = `${user.id}/${kind}-${Date.now()}.jpg`;
+  const { error } = await sb.storage.from("media").upload(path, blob, { contentType: "image/jpeg" });
+  if (error) { say(error.message); return null; }
+  return sb.storage.from("media").getPublicUrl(path).data.publicUrl;
+}
+const ago = d => { const m = Math.floor((Date.now() - new Date(d)) / 60000);
+  return m < 1 ? "à l'instant" : m < 60 ? `il y a ${m} min` : m < 1440 ? `il y a ${Math.floor(m / 60)} h` : `il y a ${Math.floor(m / 1440)} j`; };
+const bar = t => `<div class="top"><div class="logo"><i></i>${t}</div><button class="burger" onclick="openMenu()" aria-label="Menu">☰</button></div>`;
+
+async function viewFeed() {
+  tabs.hidden = false; setTab("t-feed");
+  app.innerHTML = `${bar("MONDO")}
+    <div class="glass box"><textarea id="pc" placeholder="Quoi de neuf ? Partagez une idée, une photo, une découverte…"></textarea>
+      <label class="photo" for="pi">📷 Ajouter une photo</label><input id="pi" type="file" accept="image/*" hidden><span id="pn" class="sub"></span>
+      <button class="btn" id="pb" type="button">Publier</button><div id="msg" role="status"></div></div>
+    <div id="feed"><div class="empty">Chargement…</div></div>`;
+  $("pi").onchange = () => { $("pn").textContent = $("pi").files[0] ? $("pi").files[0].name : ""; };
+  $("pb").onclick = async () => {
+    const content = $("pc").value.trim(), f = $("pi").files[0];
+    if (!content && !f) return say("Écrivez quelque chose ou ajoutez une photo.");
+    say("Publication…", true); let image_url = null;
+    if (f) { image_url = await upload(f, "post", 1200); if (!image_url) return; }
+    const { error } = await sb.from("posts").insert({ author_id: user.id, content: content || null, image_url });
+    if (error) return say(error.code === "23503" ? "Enregistrez d'abord votre profil (onglet Profil)." : error.message);
+    viewFeed();
+  };
+  const { data, error } = await sb.from("posts").select("*, profiles(full_name,username,avatar_url,city,country)")
+    .order("created_at", { ascending: false }).limit(50);
+  const feed = $("feed");
+  if (error) { feed.innerHTML = `<div class="err">${esc(error.message)}</div>`; return; }
+  feed.innerHTML = data.length ? data.map(p => { const a = p.profiles || {};
+    return `<div class="glass card post"><div class="ph">${av(a, 44)}<div><b>${esc(nameOf(a))}</b>
+      <div class="sub">${esc([a.city, a.country].filter(Boolean).join(", "))} · ${ago(p.created_at)}</div></div>
+      ${p.author_id === user.id ? `<button class="x" data-id="${p.id}" aria-label="Supprimer">✕</button>` : ""}</div>
+      ${p.content ? `<p>${esc(p.content)}</p>` : ""}${p.image_url ? `<img class="pimg" loading="lazy" alt="" src="${esc(p.image_url)}">` : ""}</div>`; }).join("")
+    : '<div class="empty">Aucune publication pour le moment.<br>Soyez la première personne à partager quelque chose !</div>';
+  feed.querySelectorAll(".x").forEach(b => b.onclick = async () => {
+    if (!confirm("Supprimer cette publication ?")) return;
+    await sb.from("posts").delete().eq("id", b.dataset.id); viewFeed();
+  });
+}
+
+function openMenu() {
+  let d = $("dr"); if (!d) { d = document.createElement("div"); d.id = "dr"; d.className = "dr"; document.body.appendChild(d); }
+  const items = [["📰", "Fil d'actualité", viewFeed], ["🧭", "Découvrir", viewDiscover], ["🎮", "Jeux", viewGames], ["✨", "Mon profil", () => viewProfile(false)]];
+  d.innerHTML = `<div class="dp"><div class="logo"><i></i>MONDO</div><div class="sub">Créé à Lomé par Angelo AMETO</div>
+    ${items.map((x, i) => `<button class="mi" data-i="${i}"><span>${x[0]}</span>${x[1]}</button>`).join("")}
+    <div class="sub" style="margin-top:16px">Bientôt</div>
+    <div class="mi dim"><span>💬</span>Messages</div><div class="mi dim"><span>🤝</span>Collaborer</div><div class="mi dim"><span>📚</span>Apprendre</div>
+    <button class="mi" id="lo" style="margin-top:16px"><span>🚪</span>Quitter</button></div>`;
+  d.hidden = false;
+  d.onclick = e => { if (e.target === d) d.hidden = true; };
+  d.querySelectorAll("[data-i]").forEach(b => b.onclick = () => { d.hidden = true; items[b.dataset.i][2](); });
+  $("lo").onclick = async () => { d.hidden = true; await logout(); };
+}
+
+/* ---------- En ligne : présence, défis, boxe et course ---------- */
+let on = {}, presenceCh = null, inboxCh = null, meP = {}, ppl = [];
+const drawPlayers = () => {
+  const el = $("pl"); if (!el) return;
+  const list = ppl.filter(p => p.id !== user.id && on[p.id]);
+  el.innerHTML = list.length ? list.map(p => `<div class="glass mi" style="cursor:default">${av(p, 40)}
+      <div style="flex:1"><b>${esc(nameOf(p))}</b><div class="sub" style="margin:0">🟢 en ligne</div></div>
+      <button class="f" data-g="boxe" data-id="${p.id}">🥊</button><button class="f" data-g="course" data-id="${p.id}">🏁</button></div>`).join("")
+    : '<div class="empty">Personne d\'autre en ligne pour le moment.<br>Invitez un ami à ouvrir MONDO en même temps que vous.</div>';
+  el.querySelectorAll("[data-g]").forEach(b => b.onclick = () => challenge(ppl.find(p => p.id === b.dataset.id), b.dataset.g));
+};
+const refreshOnline = () => {
+  const n = Object.keys(on).length, c = $("cnt");
+  if (c) c.textContent = n ? `🟢 ${n} membre${n > 1 ? "s" : ""} en ligne` : "";
+  document.querySelectorAll("[data-uid]").forEach(e => e.classList.toggle("on", !!on[e.dataset.uid]));
+  drawPlayers();
+};
+function startPresence() {
+  if (presenceCh || !user) return;
+  presenceCh = sb.channel("online", { config: { presence: { key: user.id } } });
+  presenceCh.on("presence", { event: "sync" }, () => { on = presenceCh.presenceState(); refreshOnline(); })
+    .subscribe(async st => { if (st === "SUBSCRIBED") await presenceCh.track({ at: Date.now() }); });
+  inboxCh = sb.channel("inbox:" + user.id)
+    .on("broadcast", { event: "invite" }, ({ payload }) => showInvite(payload))
+    .on("broadcast", { event: "decline" }, ({ payload }) => { alert(payload.name + " a refusé le défi."); viewGames(); })
+    .subscribe();
+}
+function ping(uid, event, payload) {
+  const c = sb.channel("inbox:" + uid);
+  c.subscribe(st => { if (st === "SUBSCRIBED") { c.send({ type: "broadcast", event, payload }); setTimeout(() => sb.removeChannel(c), 1500); } });
+}
+function challenge(p, game) {
+  if (!p) return;
+  const room = user.id.slice(0, 6) + Date.now().toString(36);
+  ping(p.id, "invite", { from: user.id, name: nameOf(meP), game, room });
+  tapGame(room, game, nameOf(p));
+}
+function showInvite(i) {
+  const d = document.createElement("div"); d.className = "dr";
+  d.innerHTML = `<div class="glass box" style="margin:28vh 16px 0;background:rgba(14,16,40,.97)"><h2>${esc(i.name)} vous défie !</h2>
+    <p>${i.game === "boxe" ? "🥊 Boxe" : "🏁 Course"}</p><button class="btn" id="ia">Accepter</button><button class="btn s" id="ir">Refuser</button></div>`;
+  document.body.appendChild(d);
+  $("ia").onclick = () => { d.remove(); tapGame(i.room, i.game, i.name); };
+  $("ir").onclick = () => { d.remove(); ping(i.from, "decline", { name: nameOf(meP) }); };
+}
+function tapGame(room, game, vs) {
+  const boxe = game === "boxe", goal = boxe ? 30 : 40;
+  let me = 0, opp = 0, running = false, started = false, over = false;
+  const ch = sb.channel("room:" + room, { config: { presence: { key: user.id } } });
+  app.innerHTML = `<div class="top"><div class="logo"><i></i>${boxe ? "BOXE" : "COURSE"}</div></div>
+    <div class="glass box"><div id="gs" style="text-align:center;font-size:20px;font-weight:700;margin-bottom:10px">En attente de ${esc(vs)}…</div>
+      <div class="sub">Vous</div><div class="bar"><i id="b1" style="width:${boxe ? 100 : 0}%"></i></div>
+      <div class="sub">${esc(vs)}</div><div class="bar"><i id="b2" style="width:${boxe ? 100 : 0}%"></i></div>
+      <button class="btn tap" id="tp" type="button">${boxe ? "🥊 FRAPPER" : "🏁 COURIR"}</button>
+      <button class="btn s" id="qt" type="button">Quitter la partie</button></div>`;
+  const paint = () => {
+    $("b1").style.width = (boxe ? 100 - opp / goal * 100 : me / goal * 100) + "%";
+    $("b2").style.width = (boxe ? 100 - me / goal * 100 : opp / goal * 100) + "%";
+  };
+  const end = w => { if (over) return; over = true; running = false; $("gs").textContent = w ? "🏆 Victoire !" : "Défaite… 😤"; $("qt").textContent = "Retour aux jeux"; };
+  const check = () => { paint(); if (me >= goal) end(true); else if (opp >= goal) end(false); };
+  const countdown = () => {
+    let n = 3; $("gs").textContent = "Prêts ? " + n;
+    const t = setInterval(() => { n--; if (n > 0) $("gs").textContent = "Prêts ? " + n; else { clearInterval(t); running = true; $("gs").textContent = boxe ? "FRAPPEZ !" : "COUREZ !"; } }, 1000);
+  };
+  ch.on("broadcast", { event: "tap" }, ({ payload }) => { opp = payload.n; check(); })
+    .on("presence", { event: "sync" }, () => { if (!started && Object.keys(ch.presenceState()).length >= 2) { started = true; countdown(); } })
+    .subscribe(async st => { if (st === "SUBSCRIBED") await ch.track({ at: Date.now() }); });
+  $("tp").onpointerdown = () => { if (!running) return; me++; ch.send({ type: "broadcast", event: "tap", payload: { n: me } }); check(); };
+  $("qt").onclick = () => { sb.removeChannel(ch); viewGames(); };
+  setTimeout(() => { if (!started && !over) { $("gs").textContent = "Pas de réponse pour le moment."; } }, 60000);
+}
+document.getElementById("t-disc").onclick = viewDiscover;
+document.getElementById("t-prof").onclick = () => viewProfile(false);
+const logout = async () => { await sb.removeAllChannels(); presenceCh = null; inboxCh = null; on = {}; await sb.auth.signOut(); user = null; tabs.hidden = true; viewAuth(false); };
+(async () => { const { data } = await sb.auth.getSession(); if (data.session) { user = data.session.user; viewDiscover(); } else viewAuth(false); })();
+</script>
+</body>
+</html>
